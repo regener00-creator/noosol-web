@@ -23,7 +23,11 @@ const customerLogos = [
   '50.jpg',
 ].map((f) => `/customers/${f}`);
 
-const thirdRowLogos = customerLogos.slice(33);
+const extraLogos = customerLogos.slice(33);
+const homeLogoRows = [
+  [...customerLogos.slice(0, 17), ...extraLogos.filter((_, index) => index % 2 === 0)],
+  [...customerLogos.slice(17, 33), ...extraLogos.filter((_, index) => index % 2 === 1)],
+];
 
 // กล่องครอบเนื้อหาแต่ละส่วน
 const Container = ({ children }) => (
@@ -50,20 +54,13 @@ export default async function Home() {
             </p>
 
             <div className="home-logos mt-24 space-y-3 sm:mt-32">
-              <LogoMarquee direction="left" images={customerLogos.slice(0, 17)} desktopExtra={thirdRowLogos.filter((_, i) => i % 2 === 0)} />
-              <LogoMarquee direction="right" images={customerLogos.slice(17, 33)} desktopExtra={thirdRowLogos.filter((_, i) => i % 2 === 1)} />
-              <div className="md:hidden">
-                <LogoMarquee direction="left" images={thirdRowLogos} />
-              </div>
+              <LogoMarquee direction="left" images={homeLogoRows[0]} />
+              <LogoMarquee direction="right" images={homeLogoRows[1]} />
             </div>
-            <div className="mt-8 hidden md:block">
-              <ProductionVideos />
-            </div>
-
+            <ProductionVideos home>
+              <HomeInterview />
+            </ProductionVideos>
           </div>
-        </Container>
-        <Container>
-          <HomeInterview />
         </Container>
       </section>
 

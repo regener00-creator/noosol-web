@@ -2,10 +2,11 @@ import LazyVideo from './LazyVideo';
 
 const showcaseVideos = ['K1-h264.mp4', 'K2-h264.mp4', 'K3-h264.mp4', 'K4-h264.mp4'];
 
-export default function ProductionVideos({ mobile = false }) {
-  const files = mobile ? showcaseVideos.slice(0, 3) : showcaseVideos;
+export default function ProductionVideos({ mobile = false, home = false, children }) {
+  const files = showcaseVideos.slice(0, home ? 2 : mobile ? 3 : showcaseVideos.length);
   return (
-    <div className="service-opening-videos">
+    <div className={home ? "home-video-row" : "service-opening-videos"}>
+      {children}
       {files.map((file, index) => (
         <LazyVideo
           key={file}

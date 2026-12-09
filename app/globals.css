@@ -480,15 +480,6 @@ html.is-loading body {
     max-width: min(100%, 39dvh);
   }
 
-  #home .service-opening-videos {
-    width: 100%;
-    justify-items: center;
-    column-gap: clamp(1rem, 2vw, 2rem);
-  }
-
-  #home .service-opening-videos > video {
-    max-width: min(23.5dvh, 228px);
-  }
 }
 
 @media (max-width: 767px) {
@@ -744,6 +735,15 @@ body:has(.section-deck[data-active]) > main {
   }
 }
 
+.home-video-row {
+  display: grid;
+  grid-template-columns: minmax(0, 256fr) repeat(2, minmax(0, 81fr));
+  align-items: center;
+  width: min(100%, 68rem, 94dvh, max(22rem, calc((100dvh - 435px) * 2.9)));
+  gap: clamp(0.5rem, 1.4vw, 1rem);
+  margin: clamp(0.75rem, 2.5dvh, 1.5rem) auto 0;
+}
+
 .section-deck[data-active] > #home > div:first-child {
   min-height: 100%;
   display: grid;
@@ -765,11 +765,7 @@ body:has(.section-deck[data-active]) > main {
 
 @media (max-width: 767px) {
   .section-deck[data-active] .home-intro {
-    padding-block: clamp(0.75rem, 2dvh, 2rem);
-  }
-  .section-deck[data-active] .home-intro > :is(h1, h2, p) {
-    position: relative;
-    top: clamp(-2.25rem, calc(2.5rem - 9dvh), 0px);
+    padding-block: clamp(0.5rem, 2dvh, 1rem);
   }
   .section-deck[data-active] .home-intro h1 {
     font-size: clamp(1.875rem, 8.5vw, 2.75rem);
@@ -786,7 +782,10 @@ body:has(.section-deck[data-active]) > main {
     display: none;
   }
   .section-deck[data-active] .home-logos {
-    margin-top: clamp(1rem, 4dvh, 2rem);
+    margin-top: clamp(0.75rem, 3dvh, 1.5rem);
+  }
+  .home-video-row {
+    width: min(100%, 76dvh);
   }
 }
 
