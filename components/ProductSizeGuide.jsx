@@ -29,12 +29,52 @@ const dimensionLines = {
   '10740': [1545, 1329],
 };
 
+const inchesToCm = (inches) => Number((inches * 2.54).toFixed(2));
+const artworkUnitsPerCm = 50 / 2.54;
+const bagRight = 1820;
+const baseline = 1720;
+
+function MetricRulers() {
+  const bottom = 1906;
+  const right = 1945;
+  return (
+    <g fill="#45636a" fontSize="25">
+      <path d={`M70 ${bottom}H${bagRight} M${right} 220V${baseline}`} fill="none" stroke="#789095" strokeWidth="2" />
+      {Array.from({ length: 18 }, (_, index) => {
+        const cm = index * 5;
+        const x = bagRight - cm * artworkUnitsPerCm;
+        const major = cm % 10 === 0;
+        return (
+          <g key={cm} textAnchor="middle">
+            <path d={`M${x} ${bottom}v${major ? -15 : -8}`} stroke="#789095" strokeWidth="2" />
+            {major && <text x={x} y={bottom - 22}>{cm}</text>}
+          </g>
+        );
+      })}
+      {Array.from({ length: 16 }, (_, index) => {
+        const cm = index * 5;
+        const y = baseline - cm * artworkUnitsPerCm;
+        const major = cm % 10 === 0;
+        return (
+          <g key={cm}>
+            <path d={`M${right} ${y}h${major ? 10 : 5}`} stroke="#789095" strokeWidth="2" />
+            {major && <text x={right + 13} y={y} dominantBaseline="central">{cm}</text>}
+          </g>
+        );
+      })}
+      <text x="1885" y={bottom - 22} textAnchor="middle">ซม.</text>
+      <text x={right + 24} y="210" textAnchor="middle">ซม.</text>
+    </g>
+  );
+}
+
 function DimensionLabel({ x, y, label, inches, width }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect x={-width / 2} y="-30" width={width} height="60" rx="10" fill="#eb7300" />
-      <text y="1" dominantBaseline="central" textAnchor="middle" fill="white" fontSize="31" fontWeight="700">
-        {label} {inches} นิ้ว
+      <rect x={-width / 2} y="-38" width={width} height="81" rx="10" fill="#eb7300" />
+      <text dominantBaseline="central" textAnchor="middle" fill="white" fontWeight="700">
+        <tspan x="0" y="-13" fontSize="31">{label} {inches} นิ้ว</tspan>
+        <tspan x="0" y="20" fontSize="27">({inchesToCm(inches)} ซม.)</tspan>
       </text>
     </g>
   );
@@ -44,15 +84,20 @@ function GuideDimensions({ guide }) {
   const lines = dimensionLines[guide.code];
   if (!lines) return null;
   const [heightX, widthY] = lines;
-  // The front face ends at (1820, 1720), at 50 artwork units per inch.
+  const bagCenter = bagRight - guide.width * 25;
   // The narrow cup bag has its printed width caption to the left of the arrow.
-  const widthX = guide.code === '10740' ? 1450 : 1820 - guide.width * 25;
-  const heightY = 1720 - guide.height * 25;
+  const widthX = guide.code === '10740' ? 1450 : bagCenter;
+  const heightY = baseline - guide.height * 25;
   return (
     <svg viewBox="0 0 2000 2000" aria-hidden="true" focusable="false"
       className="pointer-events-none absolute inset-0 h-full w-full select-none">
+      <MetricRulers />
       <DimensionLabel x={widthX} y={widthY} label="กว้าง" inches={guide.width} width={162 + String(guide.width).length * 18} />
       <DimensionLabel x={heightX} y={heightY} label="สูง" inches={guide.height} width={116 + String(guide.height).length * 18} />
+      <text x="297" y="1117" textAnchor="middle" fill="#45636a" fontSize="27">(21 × 29.7 ซม.)</text>
+      {guide.gusset > 0 && (
+        <text x={bagCenter} y="1752" textAnchor="middle" fill="#45636a" fontSize="27">({inchesToCm(guide.gusset)} ซม.)</text>
+      )}
     </svg>
   );
 }
@@ -166,7 +211,7 @@ export default function ProductSizeGuide({ products, index, setIndex, inline = f
       tabIndex={0}
     >
       <div
-        className="col-span-2 aspect-[1600/1464] overflow-hidden bg-white"
+        className="col-span-2 aspect-[2000/1920] overflow-hidden bg-white"
         style={{ touchAction: 'pan-y pinch-zoom' }}
         onTouchStart={(event) => {
           const touch = event.touches[0];
@@ -187,7 +232,7 @@ export default function ProductSizeGuide({ products, index, setIndex, inline = f
                 width={1600}
                 height={1600}
                 sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1072px) calc(100vw - 176px), 896px"
-                alt={offset === 0 ? `NO.${item.code} ${item.category} กว้าง ${item.width} สูง ${item.height} นิ้ว${item.gusset ? ` ขยาย ${item.gusset} นิ้ว` : ''} เทียบกับกระดาษ A4` : ''}
+                alt={offset === 0 ? `NO.${item.code} ${item.category} กว้าง ${item.width} นิ้ว (${inchesToCm(item.width)} ซม.) สูง ${item.height} นิ้ว (${inchesToCm(item.height)} ซม.)${item.gusset ? ` ขยาย ${item.gusset} นิ้ว (${inchesToCm(item.gusset)} ซม.)` : ''} เทียบกับกระดาษ A4 ขนาด 21 × 29.7 ซม.` : ''}
                 className="aspect-square w-full select-none object-contain"
                 loading="lazy"
                 draggable={false}
