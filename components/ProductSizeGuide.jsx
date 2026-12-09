@@ -29,7 +29,7 @@ const dimensionLines = {
   '10740': [1545, 1329],
 };
 
-const inchesToCm = (inches) => Number((inches * 2.54).toFixed(2));
+const inchesToCm = (inches) => Number((inches * 2.54).toFixed(1));
 const artworkUnitsPerCm = 50 / 2.54;
 const bagRight = 1820;
 const baseline = 1720;
@@ -74,7 +74,7 @@ function DimensionLabel({ x, y, label, inches, width }) {
       <rect x={-width / 2} y="-38" width={width} height="81" rx="10" fill="#eb7300" />
       <text dominantBaseline="central" textAnchor="middle" fill="white" fontWeight="700">
         <tspan x="0" y="-13" fontSize="31">{label} {inches} นิ้ว</tspan>
-        <tspan x="0" y="20" fontSize="27">({inchesToCm(inches)} ซม.)</tspan>
+        <tspan x="0" y="19" fontSize="24" fontWeight="400">({inchesToCm(inches)} ซม)</tspan>
       </text>
     </g>
   );
@@ -94,9 +94,9 @@ function GuideDimensions({ guide }) {
       <MetricRulers />
       <DimensionLabel x={widthX} y={widthY} label="กว้าง" inches={guide.width} width={162 + String(guide.width).length * 18} />
       <DimensionLabel x={heightX} y={heightY} label="สูง" inches={guide.height} width={116 + String(guide.height).length * 18} />
-      <text x="297" y="1117" textAnchor="middle" fill="#45636a" fontSize="27">(21 × 29.7 ซม.)</text>
+      <text x="297" y="1127" textAnchor="middle" fill="#45636a" fontSize="24" fontWeight="400">(21 × 29.7 ซม)</text>
       {guide.gusset > 0 && (
-        <text x={bagCenter} y="1752" textAnchor="middle" fill="#45636a" fontSize="27">({inchesToCm(guide.gusset)} ซม.)</text>
+        <text x={bagCenter} y="1752" textAnchor="middle" fill="#45636a" fontSize="24" fontWeight="400">({inchesToCm(guide.gusset)} ซม)</text>
       )}
     </svg>
   );
@@ -232,7 +232,7 @@ export default function ProductSizeGuide({ products, index, setIndex, inline = f
                 width={1600}
                 height={1600}
                 sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1072px) calc(100vw - 176px), 896px"
-                alt={offset === 0 ? `NO.${item.code} ${item.category} กว้าง ${item.width} นิ้ว (${inchesToCm(item.width)} ซม.) สูง ${item.height} นิ้ว (${inchesToCm(item.height)} ซม.)${item.gusset ? ` ขยาย ${item.gusset} นิ้ว (${inchesToCm(item.gusset)} ซม.)` : ''} เทียบกับกระดาษ A4 ขนาด 21 × 29.7 ซม.` : ''}
+                alt={offset === 0 ? `NO.${item.code} ${item.category} กว้าง ${item.width} นิ้ว (${inchesToCm(item.width)} ซม) สูง ${item.height} นิ้ว (${inchesToCm(item.height)} ซม)${item.gusset ? ` ขยาย ${item.gusset} นิ้ว (${inchesToCm(item.gusset)} ซม)` : ''} เทียบกับกระดาษ A4 ขนาด 21 × 29.7 ซม.` : ''}
                 className="aspect-square w-full select-none object-contain"
                 loading="lazy"
                 draggable={false}
