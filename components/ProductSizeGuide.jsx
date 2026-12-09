@@ -88,6 +88,7 @@ function GuideDimensions({ guide }) {
   // The narrow cup bag has its printed width caption to the left of the arrow.
   const widthX = guide.code === '10740' ? 1450 : bagCenter;
   const heightY = baseline - guide.height * 25;
+  const gussetCmAbove = guide.category.endsWith("ก้น");
   return (
     <svg viewBox="0 0 2000 2000" aria-hidden="true" focusable="false"
       className="pointer-events-none absolute inset-0 h-full w-full select-none">
@@ -96,7 +97,19 @@ function GuideDimensions({ guide }) {
       <DimensionLabel x={heightX} y={heightY} label="สูง" inches={guide.height} width={116 + String(guide.height).length * 18} />
       <text x="297" y="1127" textAnchor="middle" fill="#45636a" fontSize="24" fontWeight="400">(21 × 29.7 ซม)</text>
       {guide.gusset > 0 && (
-        <text x={bagCenter} y="1752" textAnchor="middle" fill="#45636a" fontSize="24" fontWeight="400">({inchesToCm(guide.gusset)} ซม)</text>
+        <text
+          x={bagCenter}
+          y={gussetCmAbove ? 1647 : 1752}
+          textAnchor="middle"
+          fill={gussetCmAbove ? 'white' : '#45636a'}
+          stroke={gussetCmAbove ? '#252c30' : undefined}
+          strokeWidth={2}
+          paintOrder="stroke"
+          fontSize="24"
+          fontWeight="400"
+        >
+          ({inchesToCm(guide.gusset)} ซม)
+        </text>
       )}
     </svg>
   );
