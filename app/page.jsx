@@ -5,6 +5,7 @@ import ProductExplorer from '@/components/ProductExplorer';
 import ServiceCards from '@/components/ServiceCards';
 import PortfolioExplorer from '@/components/PortfolioExplorer';
 import ProductionVideos from '@/components/ProductionVideos';
+import HomeInterview from '@/components/HomeInterview';
 import LogoMarquee from '@/components/LogoMarquee';
 import Faq from '@/components/Faq';
 import { site } from '@/lib/site';
@@ -60,6 +61,9 @@ export default async function Home() {
             </div>
 
           </div>
+        </Container>
+        <Container>
+          <HomeInterview />
         </Container>
       </section>
 
