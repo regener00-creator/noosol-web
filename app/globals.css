@@ -737,9 +737,9 @@ body:has(.section-deck[data-active]) > main {
 
 .home-video-row {
   display: grid;
-  grid-template-columns: minmax(0, 256fr) repeat(2, minmax(0, 81fr));
+  grid-template-columns: minmax(0, 256fr) repeat(3, minmax(0, 81fr));
   align-items: center;
-  width: min(100%, 68rem, 71dvh, max(18rem, calc((100dvh - 530px) * 2.9)));
+  width: min(100%, 80rem, 85dvh, max(22rem, calc((100dvh - 530px) * 3.45)));
   gap: clamp(0.5rem, 1.4vw, 1rem);
   margin: clamp(0.75rem, 2.5dvh, 1.5rem) auto 0;
 }
@@ -785,6 +785,7 @@ body:has(.section-deck[data-active]) > main {
     margin-top: clamp(0.75rem, 3dvh, 1.5rem);
   }
   .home-video-row {
+    grid-template-columns: minmax(0, 1fr);
     width: min(100%, 76dvh);
   }
 }
