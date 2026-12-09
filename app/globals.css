@@ -739,7 +739,7 @@ body:has(.section-deck[data-active]) > main {
   display: grid;
   grid-template-columns: minmax(0, 256fr) repeat(2, minmax(0, 81fr));
   align-items: center;
-  width: min(100%, 68rem, 94dvh, max(22rem, calc((100dvh - 435px) * 2.9)));
+  width: min(100%, 68rem, 71dvh, max(18rem, calc((100dvh - 530px) * 2.9)));
   gap: clamp(0.5rem, 1.4vw, 1rem);
   margin: clamp(0.75rem, 2.5dvh, 1.5rem) auto 0;
 }
