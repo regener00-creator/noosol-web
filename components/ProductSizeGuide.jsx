@@ -47,7 +47,7 @@ function MetricRulers() {
         const major = cm % 10 === 0;
         return (
           <g key={cm} textAnchor="middle">
-            <path d={`M${x} ${bottom}v${major ? -15 : -8}`} stroke="#789095" strokeWidth="2" />
+            <path d={`M${x} ${bottom}v${major ? 15 : 8}`} stroke="#789095" strokeWidth="2" />
             {major && <text x={x} y={bottomLabelY}>{cm}</text>}
           </g>
         );
