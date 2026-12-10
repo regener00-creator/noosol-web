@@ -35,7 +35,7 @@ const bagRight = 1820;
 const baseline = 1720;
 
 function MetricRulers() {
-  const bottom = 1906;
+  const bottom = 1840;
   const bottomLabelY = bottom + 36;
   const right = 1945;
   return (
@@ -225,7 +225,7 @@ export default function ProductSizeGuide({ products, index, setIndex, inline = f
       tabIndex={0}
     >
       <div
-        className="col-span-2 aspect-[2000/1958] overflow-hidden bg-white"
+        className="col-span-2 aspect-[2000/1892] overflow-hidden bg-white"
         style={{ touchAction: 'pan-y pinch-zoom' }}
         onTouchStart={(event) => {
           const touch = event.touches[0];
