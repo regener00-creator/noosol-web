@@ -64,7 +64,6 @@ function MetricRulers() {
         );
       })}
       <text x="1885" y={bottomLabelY} textAnchor="middle">ซม.</text>
-      <text x={right + 24} y="210" textAnchor="middle">ซม.</text>
     </g>
   );
 }
