@@ -36,6 +36,7 @@ const baseline = 1720;
 
 function MetricRulers() {
   const bottom = 1906;
+  const bottomLabelY = bottom + 36;
   const right = 1945;
   return (
     <g fill="#45636a" fontSize="25">
@@ -47,7 +48,7 @@ function MetricRulers() {
         return (
           <g key={cm} textAnchor="middle">
             <path d={`M${x} ${bottom}v${major ? -15 : -8}`} stroke="#789095" strokeWidth="2" />
-            {major && <text x={x} y={bottom - 22}>{cm}</text>}
+            {major && <text x={x} y={bottomLabelY}>{cm}</text>}
           </g>
         );
       })}
@@ -62,7 +63,7 @@ function MetricRulers() {
           </g>
         );
       })}
-      <text x="1885" y={bottom - 22} textAnchor="middle">ซม.</text>
+      <text x="1885" y={bottomLabelY} textAnchor="middle">ซม.</text>
       <text x={right + 24} y="210" textAnchor="middle">ซม.</text>
     </g>
   );
@@ -224,7 +225,7 @@ export default function ProductSizeGuide({ products, index, setIndex, inline = f
       tabIndex={0}
     >
       <div
-        className="col-span-2 aspect-[2000/1920] overflow-hidden bg-white"
+        className="col-span-2 aspect-[2000/1958] overflow-hidden bg-white"
         style={{ touchAction: 'pan-y pinch-zoom' }}
         onTouchStart={(event) => {
           const touch = event.touches[0];
