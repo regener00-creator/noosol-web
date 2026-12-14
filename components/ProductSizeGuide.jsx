@@ -80,6 +80,84 @@ function DimensionLabel({ x, y, label, inches, width }) {
   );
 }
 
+const paperWidth = 21 * artworkUnitsPerCm;
+const paperHeight = 29.7 * artworkUnitsPerCm;
+const paperHome = { x: 90, y: baseline - paperHeight };
+
+function MovablePaper({ active }) {
+  const [position, setPosition] = useState(paperHome);
+  const drag = useRef(null);
+
+  function place(x, y) {
+    setPosition({
+      x: Math.max(4, Math.min(1996 - paperWidth, x)),
+      y: Math.max(100, Math.min(1888 - paperHeight, y)),
+    });
+  }
+
+  function startDrag(event) {
+    if (!active || event.button !== 0 || !event.isPrimary) return;
+    const bounds = event.currentTarget.ownerSVGElement.getBoundingClientRect();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    drag.current = {
+      id: event.pointerId, x: event.clientX, y: event.clientY,
+      start: position, scale: 2000 / bounds.width,
+    };
+  }
+
+  function onDrag(event) {
+    const origin = drag.current;
+    if (origin?.id !== event.pointerId) return;
+    place(origin.start.x + (event.clientX - origin.x) * origin.scale,
+          origin.start.y + (event.clientY - origin.y) * origin.scale);
+  }
+
+  function handleKey(event) {
+    const step = event.shiftKey ? 50 : 10;
+    const { x, y } = position;
+    switch (event.key) {
+      case 'ArrowLeft': place(x - step, y); break;
+      case 'ArrowRight': place(x + step, y); break;
+      case 'ArrowUp': place(x, y - step); break;
+      case 'ArrowDown': place(x, y + step); break;
+      case 'Home': setPosition(paperHome); break;
+      default: return;
+    }
+    event.stopPropagation();
+    event.preventDefault();
+  }
+
+  return (
+    <svg viewBox="0 0 2000 2000" className="pointer-events-none absolute inset-0 h-full w-full select-none">
+      {/* Cover the paper and inch caption printed in the source JPG. */}
+      <rect x="76" y="1010" width="444" height="724" fill="white" />
+      <g
+        transform={`translate(${position.x} ${position.y})`}
+        tabIndex={active ? 0 : -1}
+        aria-label="ลากกระดาษ A4 เพื่อเทียบขนาด หรือใช้ปุ่มลูกศร กด Home เพื่อคืนตำแหน่ง"
+        style={{ pointerEvents: active ? 'all' : 'none', touchAction: 'none' }}
+        className="cursor-grab active:cursor-grabbing"
+        onPointerDown={startDrag}
+        onPointerMove={onDrag}
+        onLostPointerCapture={() => { drag.current = null; }}
+        onTouchStart={(event) => event.stopPropagation()}
+        onTouchEnd={(event) => event.stopPropagation()}
+        onKeyDown={handleKey}
+        onDoubleClick={() => setPosition(paperHome)}
+        textAnchor="middle"
+      >
+        <title>ลากกระดาษ A4 เพื่อเทียบขนาด ดับเบิลคลิกเพื่อวางกลับที่เดิม</title>
+        <rect y="-96" width={paperWidth} height="95" rx="10" fill="white" fillOpacity=".94" />
+        <text x={paperWidth / 2} y="-57" fontSize="26" fill="#555">กว้าง 8.27 × สูง 11.69 นิ้ว</text>
+        <text x={paperWidth / 2} y="-15" fontSize="24" fill="#45636a">(21 × 29.7 ซม)</text>
+        <rect width={paperWidth} height={paperHeight} fill="white" fillOpacity=".72" stroke="#aab3b5" strokeWidth="3" />
+        <path d={`M${paperWidth - 30} 0v30h30Z`} fill="#edf0f0" stroke="#aab3b5" strokeWidth="2" />
+        <text x={paperWidth / 2} y={paperHeight / 2} dominantBaseline="central" fontSize="74" fill="#202627">A4</text>
+      </g>
+    </svg>
+  );
+}
+
 function GuideDimensions({ guide }) {
   const lines = dimensionLines[guide.code];
   if (!lines) return null;
@@ -95,7 +173,6 @@ function GuideDimensions({ guide }) {
       <MetricRulers />
       <DimensionLabel x={widthX} y={widthY} label="กว้าง" inches={guide.width} width={162 + String(guide.width).length * 18} />
       <DimensionLabel x={heightX} y={heightY} label="สูง" inches={guide.height} width={116 + String(guide.height).length * 18} />
-      <text x="297" y="1127" textAnchor="middle" fill="#45636a" fontSize="24" fontWeight="400">(21 × 29.7 ซม)</text>
       {guide.gusset > 0 && (
         <text
           x={bagCenter}
@@ -252,6 +329,7 @@ export default function ProductSizeGuide({ products, index, setIndex, inline = f
               />
               <GuideDimensions guide={item} />
               <GuidePrice guide={item} price={products.find((product) => product.code === item.code)?.retail} />
+              <MovablePaper key={offset} active={offset === 0 && !direction} />
             </div>
           ))}
         </div>
