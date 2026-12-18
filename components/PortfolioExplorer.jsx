@@ -15,7 +15,7 @@ const groups = [
     name: 'ผลิตกระเป๋า',
     files: Array.from({ length: 16 }, (_, index) => (
       index === 6
-        ? '/works/bags/bag-67.png'
+        ? '/works/bags/bag-67.webp'
         : `/works/bags/bag-${String(index + 1).padStart(2, '0')}.webp`
     )),
   },
@@ -26,7 +26,7 @@ const pixelsPerSecond = 24;
 function PortfolioRail({ group }) {
   const images = group.files || Array.from(
     { length: group.to - group.from + 1 },
-    (_, index) => `/works/${group.from + index}.png`
+    (_, index) => `/works/${group.from + index}.webp`
   );
   const rows = 2;
   const columns = Array.from({ length: Math.ceil(images.length / rows) }, (_, i) =>
